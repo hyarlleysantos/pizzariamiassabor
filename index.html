@@ -219,11 +219,7 @@
     .pizza-image {
       height: 220px;
       border-radius: 1rem;
-      background: radial-gradient(circle at 30% 30%, #f97316, #991b1b);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.2rem;
+      background: url('https://images.unsplash.com/photo-1601924582971-d997b9f4e5eb?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
     }
 
     .hero-badge {
@@ -582,7 +578,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.1rem;
+      gap: 0.15rem;
     }
 
     .cart-qty-controls {
@@ -624,6 +620,11 @@
       font-size: 0.8rem;
       color: #9ca3af;
       margin-top: 0.4rem;
+    }
+
+    .pizza-size-select {
+      font-size: 0.78rem;
+      margin-top: 0.2rem;
     }
 
     /* Lado direito info */
@@ -741,7 +742,7 @@
         </h1>
         <p class="hero-subtitle">
           Use as abas para ver pizzas, lanches, porções e bebidas. Adicione tudo ao carrinho
-          e finalize seu pedido pelo WhatsApp.
+          e escolha o tamanho das pizzas direto no carrinho, depois finalize pelo WhatsApp.
         </p>
 
         <div class="hero-itens">
@@ -771,9 +772,7 @@
           <div class="hero-badge">
             Consulte promoções pelo WhatsApp
           </div>
-          <div class="pizza-image">
-            🍕
-          </div>
+          <div class="pizza-image"></div>
           <div class="hero-card-footer">
             <div>
               Pizzas a partir de <strong>R$ 36,00</strong><br>
@@ -831,7 +830,7 @@
         </div>
       </div>
       <p style="font-size:0.8rem;color:#9ca3af;margin-top:.5rem;">
-        Informe o tamanho da pizza na hora de finalizar o pedido.
+        Selecione o tamanho de cada pizza diretamente no carrinho.
       </p>
     </div>
   </section>
@@ -847,17 +846,6 @@
 
           <form id="orderForm">
             <div class="form-row">
-              <div class="form-group">
-                <label for="tamanho">Tamanho da pizza</label>
-                <select id="tamanho">
-                  <option value="">Selecione (se tiver pizza)</option>
-                  <option value="Pequena">Pequena - R$ 36,00</option>
-                  <option value="Média">Média - R$ 46,00</option>
-                  <option value="Grande">Grande - R$ 57,00</option>
-                  <option value="GG">GG - R$ 73,00</option>
-                </select>
-              </div>
-
               <div class="form-group">
                 <label for="observacoes">Observações do pedido</label>
                 <textarea id="observacoes"
@@ -949,6 +937,7 @@
             <ul>
               <li>Use as abas para escolher pizzas, lanches, porções e bebidas.</li>
               <li>Adicione os itens desejados ao carrinho.</li>
+              <li>Selecione o tamanho das pizzas direto no carrinho.</li>
               <li>Preencha seus dados de entrega e pagamento.</li>
               <li>Envie o resumo do pedido pelo WhatsApp.</li>
               <li>Confirmamos valor final e tempo de entrega com você.</li>
@@ -994,164 +983,188 @@
 
     document.getElementById('anoAtual').textContent = new Date().getFullYear();
 
-    /* ========= CARDÁPIO ========= */
+    /* ========= PREÇOS POR TAMANHO ========= */
+
+    const PRECO_PIZZA = {
+      'Pequena': 36.00,
+      'Média': 46.00,
+      'Grande': 57.00,
+      'GG': 73.00
+    };
+
+    function formatarPreco(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    /* ========= CARDÁPIO (com imagens ilustrativas) ========= */
+
+    const IMG_PIZZA =
+      "https://images.unsplash.com/photo-1601924582971-d997b9f4e5eb?auto=format&fit=crop&w=800&q=80";
+    const IMG_HAMBURGUER =
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80";
+    const IMG_LANCHE =
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80";
+    const IMG_PORCAO =
+      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80";
+    const IMG_FRITAS =
+      "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80";
+    const IMG_BEBIDA =
+      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80";
+    const IMG_REFRI =
+      "https://images.unsplash.com/photo-1581382575286-441b418a0093?auto=format&fit=crop&w=800&q=80";
 
     const produtos = [
       // PIZZAS
       { id: 'pizza-mista', nome: 'Pizza Mista', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, tomate e orégano.',
-        preco: 36.00, img: 'img/pizza-mista.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
         destaque: 'Clássica',
         descricao: 'Mussarela, tomate e orégano.',
-        preco: 36.00, img: 'img/pizza-mussarela.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-frango-catupiry', nome: 'Pizza Frango com Catupiry', categoria: 'Pizza',
         descricao: 'Mussarela, frango, milho, catupiry e orégano.',
-        preco: 36.00, img: 'img/pizza-frango-catupiry.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-portuguesa', nome: 'Pizza Portuguesa', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, calabresa, ovo, cebola, orégano e milho.',
-        preco: 36.00, img: 'img/pizza-portuguesa.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-romeu-julieta', nome: 'Pizza Romeu e Julieta', categoria: 'Pizza',
         destaque: 'Doce',
         descricao: 'Queijo e goiabada.',
-        preco: 36.00, img: 'img/pizza-romeu-julieta.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-italiana', nome: 'Pizza Italiana', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, bacon, calabresa e orégano.',
-        preco: 36.00, img: 'img/pizza-italiana.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-quatro-queijos', nome: 'Pizza Quatro Queijos', categoria: 'Pizza',
         descricao: 'Mussarela, catupiry, cheddar e parmesão.',
-        preco: 36.00, img: 'img/pizza-quatro-queijos.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-carne-sol', nome: 'Pizza Carne de Sol', categoria: 'Pizza',
         descricao: 'Carne de sol, milho, cebola, catupiry, milho branco, orégano e mussarela.',
-        preco: 36.00, img: 'img/pizza-carne-sol.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-calabresa', nome: 'Pizza Calabresa', categoria: 'Pizza',
         descricao: 'Mussarela, calabresa, cebola e orégano.',
-        preco: 36.00, img: 'img/pizza-calabresa.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-moda-casa', nome: 'Pizza Moda da Casa', categoria: 'Pizza',
         destaque: 'Especial',
         descricao: 'Mussarela, presunto, calabresa, frango, milho, ovo, catupiry e orégano.',
-        preco: 36.00, img: 'img/pizza-moda-casa.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-bacon', nome: 'Pizza Bacon', categoria: 'Pizza',
         descricao: 'Mussarela, bacon, milho, cebola e orégano.',
-        preco: 36.00, img: 'img/pizza-bacon.jpg'
+        img: IMG_PIZZA
       },
       { id: 'pizza-mexicana', nome: 'Pizza Mexicana', categoria: 'Pizza',
         descricao: 'Molho de tomate, queijo, presunto, catupiry, milho e azeitona.',
-        preco: 36.00, img: 'img/pizza-mexicana.jpg'
+        img: IMG_PIZZA
       },
 
       // LANCHES
       { id: 'pastel', nome: 'Pastel', categoria: 'Lanche',
-        descricao: '', preco: 8.00, img: 'img/pastel.jpg'
+        descricao: '', preco: 8.00, img: IMG_LANCHE
       },
       { id: 'x-tudo', nome: 'X-Tudo', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e batata palha.',
-        preco: 25.00, img: 'img/x-tudo.jpg'
+        preco: 25.00, img: IMG_HAMBURGUER
       },
       { id: 'x-burguer', nome: 'X-Burguer', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela e milho.',
-        preco: 14.00, img: 'img/x-burguer.jpg'
+        preco: 14.00, img: IMG_HAMBURGUER
       },
       { id: 'x-salada', nome: 'X-Salada', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e salada.',
-        preco: 15.00, img: 'img/x-salada.jpg'
+        preco: 15.00, img: IMG_HAMBURGUER
       },
       { id: 'x-batata-p', nome: 'X-Batata Palha', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e batata palha.',
-        preco: 18.00, img: 'img/x-batata-palha.jpg'
+        preco: 18.00, img: IMG_HAMBURGUER
       },
       { id: 'x-bacon', nome: 'X-Bacon', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, bacon, milho e calabresa.',
-        preco: 20.00, img: 'img/x-bacon.jpg'
+        preco: 20.00, img: IMG_HAMBURGUER
       },
       { id: 'x-americano', nome: 'X-Americano', categoria: 'Lanche',
         descricao: 'Ovo, presunto, mussarela, milho e batata palha.',
-        preco: 20.00, img: 'img/x-americano.jpg'
+        preco: 20.00, img: IMG_HAMBURGUER
       },
       { id: 'x-baguncinha', nome: 'X-Baguncinha', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, cheddar, catupiry, calabresa, bacon e batata palha.',
-        preco: 25.00, img: 'img/x-baguncinha.jpg'
+        preco: 25.00, img: IMG_HAMBURGUER
       },
       { id: 'x-egg', nome: 'X-Egg', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e ovo.',
-        preco: 20.00, img: 'img/x-egg.jpg'
+        preco: 20.00, img: IMG_HAMBURGUER
       },
       { id: 'x-calabresa', nome: 'X-Calabresa', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e calabresa.',
-        preco: 20.00, img: 'img/x-calabresa.jpg'
+        preco: 20.00, img: IMG_HAMBURGUER
       },
 
       // PORÇÕES
       { id: 'porcao-fritas', nome: 'Fritas', categoria: 'Porção',
-        descricao: '', preco: 20.00, img: 'img/porcao-fritas.jpg'
+        descricao: '', preco: 20.00, img: IMG_FRITAS
       },
       { id: 'porcao-calabresa', nome: 'Calabresa', categoria: 'Porção',
-        descricao: '', preco: 30.00, img: 'img/porcao-calabresa.jpg'
+        descricao: '', preco: 30.00, img: IMG_PORCAO
       },
       { id: 'porcao-frango', nome: 'Frango', categoria: 'Porção',
-        descricao: '', preco: 30.00, img: 'img/porcao-frango.jpg'
+        descricao: '', preco: 30.00, img: IMG_PORCAO
       },
       { id: 'porcao-carne-fritas', nome: 'Carne de Sol + Fritas', categoria: 'Porção',
-        descricao: '', preco: 60.00, img: 'img/porcao-carne-sol-fritas.jpg'
+        descricao: '', preco: 60.00, img: IMG_PORCAO
       },
       { id: 'porcao-peixe-mais-fritas', nome: 'Isca de Peixe + Mais Fritas', categoria: 'Porção',
-        descricao: '', preco: 65.00, img: 'img/porcao-peixe-fritas.jpg'
+        descricao: '', preco: 65.00, img: IMG_PORCAO
       },
       { id: 'porcao-calabresa-fritas', nome: 'Calabresa + Fritas', categoria: 'Porção',
-        descricao: '', preco: 40.00, img: 'img/porcao-calabresa-fritas.jpg'
+        descricao: '', preco: 40.00, img: IMG_PORCAO
       },
       { id: 'porcao-frango-fritas', nome: 'Frango + Fritas', categoria: 'Porção',
-        descricao: '', preco: 55.00, img: 'img/porcao-frango-fritas.jpg'
+        descricao: '', preco: 55.00, img: IMG_PORCAO
       },
       { id: 'porcao-peixe', nome: 'Isca de Peixe', categoria: 'Porção',
-        descricao: '', preco: 40.00, img: 'img/porcao-peixe.jpg'
+        descricao: '', preco: 40.00, img: IMG_PORCAO
       },
       { id: 'porcao-batata-malu', nome: 'Batata Maluca', categoria: 'Porção',
-        descricao: '', preco: 30.00, img: 'img/batata-maluca.jpg'
+        descricao: '', preco: 30.00, img: IMG_FRITAS
       },
 
       // BEBIDAS
       { id: 'suco', nome: 'Suco', categoria: 'Bebida',
-        descricao: '', preco: 7.00, img: 'img/suco.jpg'
+        descricao: '', preco: 7.00, img: IMG_BEBIDA
       },
       { id: 'suco-jarra', nome: 'Suco na Jarra', categoria: 'Bebida',
-        descricao: '', preco: 15.00, img: 'img/suco-jarra.jpg'
+        descricao: '', preco: 15.00, img: IMG_BEBIDA
       },
       { id: 'refri-lata', nome: 'Refrigerante Lata', categoria: 'Bebida',
-        descricao: '', preco: 5.00, img: 'img/refri-lata.jpg'
+        descricao: '', preco: 5.00, img: IMG_REFRI
       },
       { id: 'refri-1l', nome: 'Refrigerante 1L', categoria: 'Bebida',
-        descricao: '', preco: 9.00, img: 'img/refri-1l.jpg'
+        descricao: '', preco: 9.00, img: IMG_REFRI
       },
       { id: 'refri-15l', nome: 'Refrigerante 1,5L', categoria: 'Bebida',
-        descricao: '', preco: 12.00, img: 'img/refri-15l.jpg'
+        descricao: '', preco: 12.00, img: IMG_REFRI
       },
       { id: 'refri-2l', nome: 'Refrigerante 2L', categoria: 'Bebida',
-        descricao: '', preco: 15.00, img: 'img/refri-2l.jpg'
+        descricao: '', preco: 15.00, img: IMG_REFRI
       },
       { id: 'caipirinha-vodka', nome: 'Caipirinha de Vodka', categoria: 'Bebida',
-        descricao: '', preco: 22.00, img: 'img/caipirinha.jpg'
+        descricao: '', preco: 22.00, img: IMG_BEBIDA
       },
       { id: 'arrumadinho', nome: 'Arrumadinho', categoria: 'Bebida',
-        descricao: '', preco: 22.00, img: 'img/arrumadinho.jpg'
+        descricao: '', preco: 22.00, img: IMG_BEBIDA
       }
     ];
 
     let categoriaAtiva = 'Pizza';
-
-    function formatarPreco(valor) {
-      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
 
     function setCategoriaAtiva(cat, botao) {
       categoriaAtiva = cat;
@@ -1174,8 +1187,7 @@
 
         card.innerHTML = `
           <div class="menu-card-img-wrapper">
-            <img src="${produto.img}" alt="${produto.nome}"
-                 onerror="this.src='https://via.placeholder.com/400x250?text=${encodeURIComponent(produto.nome)}';">
+            <img src="${produto.img}" alt="${produto.nome}">
           </div>
           <div class="menu-card-body">
             <div class="menu-card-header">
@@ -1196,7 +1208,12 @@
             }
 
             <div class="menu-card-footer">
-              <span class="menu-price">${formatarPreco(produto.preco)}</span>
+              <span class="menu-price">
+                ${produto.categoria === 'Pizza'
+                  ? 'Selecione o tamanho no carrinho'
+                  : formatarPreco(produto.preco)
+                }
+              </span>
               <button class="btn-add"
                 onclick="adicionarAoCarrinho('${produto.id}', '${produto.categoria === 'Pizza' ? extraId : ''}')">
                 Adicionar
@@ -1235,15 +1252,39 @@
       let totalItens = 0;
 
       carrinho.forEach(item => {
-        total += item.preco * item.qtd;
+        const precoItem = item.preco || 0;
+        total += precoItem * item.qtd;
         totalItens += item.qtd;
 
         const li = document.createElement('li');
         li.className = 'cart-item-line';
+
+        const tamanhoSelect = item.categoria === 'Pizza'
+          ? `
+            <div class="pizza-size-select">
+              <label style="font-size:0.75rem;">Tamanho:</label>
+              <select onchange="selecionarTamanhoPizza('${item.id}', this.value)">
+                <option value="">Selecione</option>
+                ${Object.entries(PRECO_PIZZA).map(([tam, preco]) =>
+                  `<option value="${tam}" ${item.tamanho === tam ? 'selected' : ''}>
+                    ${tam} - ${formatarPreco(preco)}
+                  </option>`
+                ).join('')}
+              </select>
+            </div>
+          `
+          : '';
+
         li.innerHTML = `
           <div class="cart-item-main">
             <span class="cart-item-name">${item.nome}</span>
-            <span class="cart-item-meta">${item.qtd} x ${formatarPreco(item.preco)}</span>
+            <span class="cart-item-meta">
+              ${item.qtd} x ${item.categoria === 'Pizza'
+                ? (item.tamanho ? formatarPreco(precoItem) : 'selecione o tamanho')
+                : formatarPreco(precoItem)
+              }
+            </span>
+            ${tamanhoSelect}
           </div>
           <div class="cart-item-actions">
             <div class="cart-qty-controls">
@@ -1275,18 +1316,32 @@
         }
       }
 
-      // Diferenciar itens com sabor extra no carrinho (ID único)
-      const idCarrinho = extraId ? `${idProduto}-${Date.now()}` : idProduto;
+      const idCarrinho = `${idProduto}-${Date.now()}`;
 
-      carrinho.push({
+      const itemCarrinho = {
         id: idCarrinho,
+        categoria: produto.categoria,
         nome: nomeFinal,
-        preco: produto.preco,
         qtd: 1
-      });
+      };
 
+      if (produto.categoria === 'Pizza') {
+        itemCarrinho.tamanho = '';
+        itemCarrinho.preco = 0; // só define quando escolher o tamanho
+      } else {
+        itemCarrinho.preco = produto.preco;
+      }
+
+      carrinho.push(itemCarrinho);
       atualizarCarrinho();
-      // NÃO rola a página pro carrinho; usuário continua no cardápio
+    }
+
+    function selecionarTamanhoPizza(idCarrinho, tamanho) {
+      const item = carrinho.find(i => i.id === idCarrinho);
+      if (!item) return;
+      item.tamanho = tamanho;
+      item.preco = tamanho ? PRECO_PIZZA[tamanho] : 0;
+      atualizarCarrinho();
     }
 
     function alterarQuantidade(idProduto, delta) {
@@ -1316,7 +1371,6 @@
 
       const campo = (id) => document.getElementById(id).value.trim();
 
-      const tamanho = campo('tamanho');
       const observacoes = campo('observacoes');
       const nome = campo('nome');
       const pagamento = campo('pagamento');
@@ -1329,8 +1383,20 @@
         return;
       }
 
+      // Avisar se alguma pizza está sem tamanho
+      const pizzaSemTamanho = carrinho.some(
+        item => item.categoria === 'Pizza' && !item.tamanho
+      );
+      if (pizzaSemTamanho) {
+        const confirmar = confirm(
+          'Há pizza(s) sem tamanho selecionado no carrinho.\n' +
+          'Você quer enviar mesmo assim e combinar o tamanho pelo WhatsApp?'
+        );
+        if (!confirmar) return;
+      }
+
       let total = 0;
-      carrinho.forEach(item => total += item.preco * item.qtd);
+      carrinho.forEach(item => total += (item.preco || 0) * item.qtd);
 
       let mensagem = `🍕 *Novo pedido via site - Mais Sabor Pizzaria*\n\n`;
       mensagem += `*Cliente:* ${nome}\n`;
@@ -1338,11 +1404,13 @@
       mensagem += `*Itens do pedido:*\n`;
 
       carrinho.forEach(item => {
-        mensagem += `- ${item.qtd} x ${item.nome} (${formatarPreco(item.preco)} cada)\n`;
+        const infoTamanho = item.categoria === 'Pizza'
+          ? (item.tamanho ? ` (${item.tamanho})` : ' (tamanho a combinar)')
+          : '';
+        mensagem += `- ${item.qtd} x ${item.nome}${infoTamanho} (${formatarPreco(item.preco || 0)} cada)\n`;
       });
 
       mensagem += `\n*Total aproximado:* ${formatarPreco(total)}\n`;
-      if (tamanho) mensagem += `\n*Tamanho da(s) pizza(s):* ${tamanho}\n`;
       if (observacoes) mensagem += `\n*Observações:* ${observacoes}\n`;
 
       mensagem += `\n*Entrega:*\n`;
