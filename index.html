@@ -920,13 +920,12 @@
       <button class="tab-btn" data-cat="Bebida" onclick="setCategoriaAtiva('Bebida', this)">Bebidas</button>
     </div>
 
-    <div class="menu-grid" id="menuGrid"></div>
-
-    <div class="section-title" style="margin-top:1.5rem;">
+    <!-- TABELA DE TAMANHOS AGORA EM CIMA -->
+    <div class="section-title" style="margin-top:0.5rem;">
       <h2>Tamanhos e valores das pizzas</h2>
       <p>Valores por pizza, de acordo com o tamanho.</p>
     </div>
-    <div class="container">
+    <div class="container" style="padding-top:0;">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;">
         <div class="size-item">
           <strong>Pequena</strong>
@@ -949,6 +948,8 @@
         Selecione o tamanho de cada pizza diretamente no carrinho.
       </p>
     </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
   </section>
 
   <!-- Fazer pedido / Carrinho -->
@@ -1124,7 +1125,6 @@
       return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    /* Produtos (já com todas as imagens atualizadas) */
     const produtos = [
       // PIZZAS
       { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
@@ -1396,7 +1396,7 @@
       }, 1600);
     }
 
-    /* Atualiza bolinha flutuante do carrinho */
+    /* Bolinha flutuante do carrinho */
     function atualizarFab(totalItens) {
       const fab = document.getElementById('cartFab');
       const fabCount = document.getElementById('cartFabCount');
