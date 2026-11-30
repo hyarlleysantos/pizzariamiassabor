@@ -46,7 +46,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: radial-gradient(circle at top, #3b0000, #1a0000);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(248, 250, 252, 0.12);
@@ -732,6 +732,82 @@
       box-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
     }
 
+    /* Toast (mensagem de item adicionado) */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 90px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease-out;
+      z-index: 40;
+      border: 1px solid rgba(250, 250, 250, 0.18);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast span.icon {
+      color: var(--accent-yellow);
+    }
+
+    /* Bolinha flutuante do carrinho */
+    .cart-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent-yellow), var(--accent-red));
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 30;
+      border: 2px solid rgba(0,0,0,0.6);
+      color: #111827;
+    }
+
+    .cart-fab-icon {
+      font-size: 1.4rem;
+    }
+
+    .cart-fab-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #111827;
+      color: var(--accent-yellow);
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 250, 250, 0.6);
+    }
+
+    .cart-fab.hidden {
+      display: none;
+    }
+
     @media (max-width: 900px) {
       .hero-content, .order-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -999,6 +1075,18 @@
     </div>
   </section>
 
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <span class="icon">✅</span>
+    <span id="toastText">Item adicionado ao carrinho</span>
+  </div>
+
+  <!-- Bolinha flutuante do carrinho -->
+  <div id="cartFab" class="cart-fab hidden" onclick="scrollToOrder()">
+    <span class="cart-fab-icon">🛒</span>
+    <div class="cart-fab-badge" id="cartFabCount">0</div>
+  </div>
+
   <!-- Rodapé -->
   <footer>
     <div class="footer-inner">
@@ -1025,8 +1113,6 @@
 
     document.getElementById('anoAtual').textContent = new Date().getFullYear();
 
-    /* ========= PREÇOS POR TAMANHO ========= */
-
     const PRECO_PIZZA = {
       'Pequena': 36.00,
       'Média': 46.00,
@@ -1038,8 +1124,7 @@
       return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    /* ========= CARDÁPIO COM TODAS AS IMAGENS ========= */
-
+    /* Produtos (já com todas as imagens atualizadas) */
     const produtos = [
       // PIZZAS
       { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
@@ -1236,13 +1321,7 @@
     ];
 
     let categoriaAtiva = 'Pizza';
-
-    function setCategoriaAtiva(cat, botao) {
-      categoriaAtiva = cat;
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      botao.classList.add('active');
-      montarCardapio();
-    }
+    let carrinho = [];
 
     function montarCardapio() {
       const grid = document.getElementById('menuGrid');
@@ -1296,9 +1375,38 @@
       });
     }
 
-    /* ========= CARRINHO ========= */
+    function setCategoriaAtiva(cat, botao) {
+      categoriaAtiva = cat;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      botao.classList.add('active');
+      montarCardapio();
+    }
 
-    let carrinho = [];
+    /* Toast */
+    let toastTimeout = null;
+    function mostrarToast(texto = 'Item adicionado ao carrinho') {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = texto;
+      toast.classList.add('show');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1600);
+    }
+
+    /* Atualiza bolinha flutuante do carrinho */
+    function atualizarFab(totalItens) {
+      const fab = document.getElementById('cartFab');
+      const fabCount = document.getElementById('cartFabCount');
+      if (totalItens > 0) {
+        fab.classList.remove('hidden');
+        fabCount.textContent = totalItens;
+      } else {
+        fab.classList.add('hidden');
+      }
+    }
 
     function atualizarCarrinho() {
       const lista = document.getElementById('cartItems');
@@ -1313,6 +1421,7 @@
         textoVazio.style.display = 'block';
         totalWrapper.style.display = 'none';
         countSpan.textContent = '0 itens';
+        atualizarFab(0);
         return;
       }
 
@@ -1371,6 +1480,7 @@
 
       totalSpan.textContent = formatarPreco(total);
       countSpan.textContent = `${totalItens} item${totalItens > 1 ? 's' : ''}`;
+      atualizarFab(totalItens);
     }
 
     function adicionarAoCarrinho(idProduto, extraId) {
@@ -1405,6 +1515,7 @@
 
       carrinho.push(itemCarrinho);
       atualizarCarrinho();
+      mostrarToast('Item adicionado ao carrinho');
     }
 
     function selecionarTamanhoPizza(idCarrinho, tamanho) {
@@ -1430,8 +1541,7 @@
       atualizarCarrinho();
     }
 
-    /* ========= ENVIO WHATSAPP ========= */
-
+    /* Envio WhatsApp */
     document.getElementById('orderForm').addEventListener('submit', function (event) {
       event.preventDefault();
 
