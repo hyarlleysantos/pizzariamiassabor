@@ -240,7 +240,7 @@
     .pizza-image {
       height: 220px;
       border-radius: 1rem;
-      background: url('https://images.unsplash.com/photo-1601924582971-d997b9f4e5eb?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+      background: url('https://images.pexels.com/photos/9166298/pexels-photo-9166298.jpeg?auto=compress&cs=tinysrgb&w=900') center/cover no-repeat;
     }
 
     .hero-badge {
@@ -665,6 +665,7 @@
       background: #3b0000;
       border-radius: 999px;
       border: 1px solid rgba(248, 250, 252, 0.3);
+      color: var(--text-main);
     }
 
     /* Lado direito info */
@@ -1041,171 +1042,200 @@
       return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    /* ========= CARDÁPIO (com imagens ilustrativas) ========= */
-
-    const IMG_PIZZA =
-      "https://images.unsplash.com/photo-1601924582971-d997b9f4e5eb?auto=format&fit=crop&w=800&q=80";
-    const IMG_HAMBURGUER =
-      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80";
-    const IMG_LANCHE =
-      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80";
-    const IMG_PORCAO =
-      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80";
-    const IMG_FRITAS =
-      "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80";
-    const IMG_BEBIDA =
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80";
-    const IMG_REFRI =
-      "https://images.unsplash.com/photo-1581382575286-441b418a0093?auto=format&fit=crop&w=800&q=80";
+    /* ========= CARDÁPIO (com suas imagens) ========= */
 
     const produtos = [
-      // PIZZAS (sem preço aqui, o preço vem do tamanho escolhido no carrinho)
+      // PIZZAS
+      { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
+        descricao: 'Mussarela, tomate e orégano.',
+        img: 'https://images.pexels.com/photos/9166298/pexels-photo-9166298.jpeg'
+      },
+      { id: 'pizza-calabresa', nome: 'Pizza Calabresa', categoria: 'Pizza',
+        descricao: 'Mussarela, calabresa, cebola e orégano.',
+        img: 'https://images.pexels.com/photos/6068713/pexels-photo-6068713.jpeg'
+      },
+      { id: 'pizza-italiana', nome: 'Pizza Italiana', categoria: 'Pizza',
+        descricao: 'Mussarela, presunto, bacon, calabresa e orégano.',
+        img: 'https://images.pexels.com/photos/1878344/pexels-photo-1878344.jpeg'
+      },
       { id: 'pizza-mista', nome: 'Pizza Mista', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, tomate e orégano.',
-        img: IMG_PIZZA
-      },
-      { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
-        destaque: 'Clássica',
-        descricao: 'Mussarela, tomate e orégano.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/27582711/pexels-photo-27582711.jpeg'
       },
       { id: 'pizza-frango-catupiry', nome: 'Pizza Frango com Catupiry', categoria: 'Pizza',
         descricao: 'Mussarela, frango, milho, catupiry e orégano.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/27600446/pexels-photo-27600446.jpeg'
       },
       { id: 'pizza-portuguesa', nome: 'Pizza Portuguesa', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, calabresa, ovo, cebola, orégano e milho.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/6941053/pexels-photo-6941053.jpeg'
       },
       { id: 'pizza-romeu-julieta', nome: 'Pizza Romeu e Julieta', categoria: 'Pizza',
         destaque: 'Doce',
         descricao: 'Queijo e goiabada.',
-        img: IMG_PIZZA
-      },
-      { id: 'pizza-italiana', nome: 'Pizza Italiana', categoria: 'Pizza',
-        descricao: 'Mussarela, presunto, bacon, calabresa e orégano.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/9166298/pexels-photo-9166298.jpeg'
       },
       { id: 'pizza-quatro-queijos', nome: 'Pizza Quatro Queijos', categoria: 'Pizza',
         descricao: 'Mussarela, catupiry, cheddar e parmesão.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/33592983/pexels-photo-33592983.jpeg'
       },
       { id: 'pizza-carne-sol', nome: 'Pizza Carne de Sol', categoria: 'Pizza',
-        descricao: 'Carne de sol, milho, cebola, catupiry, milho branco, orégão e mussarela.',
-        img: IMG_PIZZA
-      },
-      { id: 'pizza-calabresa', nome: 'Pizza Calabresa', categoria: 'Pizza',
-        descricao: 'Mussarela, calabresa, cebola e orégano.',
-        img: IMG_PIZZA
+        descricao: 'Carne de sol, milho, cebola, catupiry, milho branco, orégano e mussarela.',
+        img: 'https://images.pexels.com/photos/27582711/pexels-photo-27582711.jpeg'
       },
       { id: 'pizza-moda-casa', nome: 'Pizza Moda da Casa', categoria: 'Pizza',
         destaque: 'Especial',
         descricao: 'Mussarela, presunto, calabresa, frango, milho, ovo, catupiry e orégano.',
-        img: IMG_PIZZA
-      },
-      { id: 'pizza-bacon', nome: 'Pizza Bacon', categoria: 'Pizza',
-        descricao: 'Mussarela, bacon, milho, cebola e orégano.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/27582711/pexels-photo-27582711.jpeg'
       },
       { id: 'pizza-mexicana', nome: 'Pizza Mexicana', categoria: 'Pizza',
         descricao: 'Molho de tomate, queijo, presunto, catupiry, milho e azeitona.',
-        img: IMG_PIZZA
+        img: 'https://images.pexels.com/photos/27582711/pexels-photo-27582711.jpeg'
+      },
+      { id: 'pizza-bacon', nome: 'Pizza Bacon', categoria: 'Pizza',
+        descricao: 'Mussarela, bacon, milho, cebola e orégano.',
+        img: 'https://images.pexels.com/photos/34413612/pexels-photo-34413612.jpeg'
       },
 
       // LANCHES
       { id: 'pastel', nome: 'Pastel', categoria: 'Lanche',
-        descricao: '', preco: 8.00, img: IMG_LANCHE
+        descricao: '',
+        preco: 8.00,
+        img: 'https://images.pexels.com/photos/35534609/pexels-photo-35534609.jpeg'
       },
       { id: 'x-tudo', nome: 'X-Tudo', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e batata palha.',
-        preco: 25.00, img: IMG_HAMBURGUER
+        preco: 25.00,
+        img: 'https://images.pexels.com/photos/6896009/pexels-photo-6896009.jpeg'
       },
       { id: 'x-burguer', nome: 'X-Burguer', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela e milho.',
-        preco: 14.00, img: IMG_HAMBURGUER
+        preco: 14.00,
+        img: 'https://images.pexels.com/photos/5864305/pexels-photo-5864305.jpeg'
       },
       { id: 'x-salada', nome: 'X-Salada', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e salada.',
-        preco: 15.00, img: IMG_HAMBURGUER
+        preco: 15.00,
+        img: 'https://images.pexels.com/photos/28636771/pexels-photo-28636771.jpeg'
       },
       { id: 'x-batata-p', nome: 'X-Batata Palha', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e batata palha.',
-        preco: 18.00, img: IMG_HAMBURGUER
+        preco: 18.00,
+        img: 'https://images.pexels.com/photos/17035135/pexels-photo-17035135.jpeg'
       },
       { id: 'x-bacon', nome: 'X-Bacon', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, bacon, milho e calabresa.',
-        preco: 20.00, img: IMG_HAMBURGUER
+        preco: 20.00,
+        img: 'https://images.pexels.com/photos/10671449/pexels-photo-10671449.jpeg'
       },
       { id: 'x-americano', nome: 'X-Americano', categoria: 'Lanche',
         descricao: 'Ovo, presunto, mussarela, milho e batata palha.',
-        preco: 20.00, img: IMG_HAMBURGUER
+        preco: 20.00,
+        img: 'https://images.pexels.com/photos/17486821/pexels-photo-17486821.jpeg'
       },
       { id: 'x-baguncinha', nome: 'X-Baguncinha', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, cheddar, catupiry, calabresa, bacon e batata palha.',
-        preco: 25.00, img: IMG_HAMBURGUER
+        preco: 25.00,
+        img: 'https://images.pexels.com/photos/18713428/pexels-photo-18713428.jpeg'
       },
       { id: 'x-egg', nome: 'X-Egg', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e ovo.',
-        preco: 20.00, img: IMG_HAMBURGUER
+        preco: 20.00,
+        img: 'https://images.pexels.com/photos/6697455/pexels-photo-6697455.jpeg'
       },
       { id: 'x-calabresa', nome: 'X-Calabresa', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e calabresa.',
-        preco: 20.00, img: IMG_HAMBURGUER
+        preco: 20.00,
+        img: 'https://images.pexels.com/photos/10671449/pexels-photo-10671449.jpeg'
       },
 
       // PORÇÕES
       { id: 'porcao-fritas', nome: 'Fritas', categoria: 'Porção',
-        descricao: '', preco: 20.00, img: IMG_FRITAS
-      },
-      { id: 'porcao-calabresa', nome: 'Calabresa', categoria: 'Porção',
-        descricao: '', preco: 30.00, img: IMG_PORCAO
-      },
-      { id: 'porcao-frango', nome: 'Frango', categoria: 'Porção',
-        descricao: '', preco: 30.00, img: IMG_PORCAO
-      },
-      { id: 'porcao-carne-fritas', nome: 'Carne de Sol + Fritas', categoria: 'Porção',
-        descricao: '', preco: 60.00, img: IMG_PORCAO
-      },
-      { id: 'porcao-peixe-mais-fritas', nome: 'Isca de Peixe + Mais Fritas', categoria: 'Porção',
-        descricao: '', preco: 65.00, img: IMG_PORCAO
-      },
-      { id: 'porcao-calabresa-fritas', nome: 'Calabresa + Fritas', categoria: 'Porção',
-        descricao: '', preco: 40.00, img: IMG_PORCAO
-      },
-      { id: 'porcao-frango-fritas', nome: 'Frango + Fritas', categoria: 'Porção',
-        descricao: '', preco: 55.00, img: IMG_PORCAO
-      },
-      { id: 'porcao-peixe', nome: 'Isca de Peixe', categoria: 'Porção',
-        descricao: '', preco: 40.00, img: IMG_PORCAO
+        descricao: '',
+        preco: 20.00,
+        img: 'https://images.pexels.com/photos/8879369/pexels-photo-8879369.jpeg'
       },
       { id: 'porcao-batata-malu', nome: 'Batata Maluca', categoria: 'Porção',
-        descricao: '', preco: 30.00, img: IMG_FRITAS
+        descricao: '',
+        preco: 30.00,
+        img: 'https://images.pexels.com/photos/17035135/pexels-photo-17035135.jpeg'
+      },
+      { id: 'porcao-frango-fritas', nome: 'Frango + Fritas', categoria: 'Porção',
+        descricao: '',
+        preco: 55.00,
+        img: 'https://images.pexels.com/photos/31372389/pexels-photo-31372389.jpeg'
+      },
+      { id: 'porcao-carne-fritas', nome: 'Carne de Sol + Fritas', categoria: 'Porção',
+        descricao: '',
+        preco: 60.00,
+        img: 'https://images.pexels.com/photos/8504685/pexels-photo-8504685.jpeg'
+      },
+      { id: 'porcao-peixe-mais-fritas', nome: 'Isca de Peixe + Mais Fritas', categoria: 'Porção',
+        descricao: '',
+        preco: 65.00,
+        img: 'https://images.pexels.com/photos/12310564/pexels-photo-12310564.jpeg'
+      },
+      { id: 'porcao-calabresa', nome: 'Calabresa', categoria: 'Porção',
+        descricao: '',
+        preco: 30.00,
+        img: 'https://images.pexels.com/photos/1123249/pexels-photo-1123249.jpeg'
+      },
+      { id: 'porcao-calabresa-fritas', nome: 'Calabresa + Fritas', categoria: 'Porção',
+        descricao: '',
+        preco: 40.00,
+        img: 'https://images.pexels.com/photos/27356714/pexels-photo-27356714.jpeg'
+      },
+      { id: 'porcao-frango', nome: 'Frango', categoria: 'Porção',
+        descricao: '',
+        preco: 30.00,
+        img: 'https://images.pexels.com/photos/7963209/pexels-photo-7963209.jpeg'
+      },
+      { id: 'porcao-peixe', nome: 'Isca de Peixe', categoria: 'Porção',
+        descricao: '',
+        preco: 40.00,
+        img: 'https://images.pexels.com/photos/19034918/pexels-photo-19034918.jpeg'
       },
 
       // BEBIDAS
       { id: 'suco', nome: 'Suco', categoria: 'Bebida',
-        descricao: '', preco: 7.00, img: IMG_BEBIDA
+        descricao: '',
+        preco: 7.00,
+        img: 'https://images.pexels.com/photos/18142609/pexels-photo-18142609.jpeg'
       },
       { id: 'suco-jarra', nome: 'Suco na Jarra', categoria: 'Bebida',
-        descricao: '', preco: 15.00, img: IMG_BEBIDA
+        descricao: '',
+        preco: 15.00,
+        img: 'https://images.pexels.com/photos/6127072/pexels-photo-6127072.jpeg'
       },
       { id: 'refri-lata', nome: 'Refrigerante Lata', categoria: 'Bebida',
-        descricao: '', preco: 5.00, img: IMG_REFRI
+        descricao: '',
+        preco: 5.00,
+        img: 'https://images.pexels.com/photos/1581382575286-441b418a0093/pexels-photo-1581382575286-441b418a0093.jpeg'
       },
       { id: 'refri-1l', nome: 'Refrigerante 1L', categoria: 'Bebida',
-        descricao: '', preco: 9.00, img: IMG_REFRI
+        descricao: '',
+        preco: 9.00,
+        img: 'https://images.pexels.com/photos/1581382575286-441b418a0093/pexels-photo-1581382575286-441b418a0093.jpeg'
       },
       { id: 'refri-15l', nome: 'Refrigerante 1,5L', categoria: 'Bebida',
-        descricao: '', preco: 12.00, img: IMG_REFRI
+        descricao: '',
+        preco: 12.00,
+        img: 'https://images.pexels.com/photos/1581382575286-441b418a0093/pexels-photo-1581382575286-441b418a0093.jpeg'
       },
       { id: 'refri-2l', nome: 'Refrigerante 2L', categoria: 'Bebida',
-        descricao: '', preco: 15.00, img: IMG_REFRI
+        descricao: '',
+        preco: 15.00,
+        img: 'https://images.pexels.com/photos/1581382575286-441b418a0093/pexels-photo-1581382575286-441b418a0093.jpeg'
       },
       { id: 'caipirinha-vodka', nome: 'Caipirinha de Vodka', categoria: 'Bebida',
-        descricao: '', preco: 22.00, img: IMG_BEBIDA
+        descricao: '',
+        preco: 22.00,
+        img: 'https://images.pexels.com/photos/1513558/pexels-photo-1513558.jpeg'
       },
       { id: 'arrumadinho', nome: 'Arrumadinho', categoria: 'Bebida',
-        descricao: '', preco: 22.00, img: IMG_BEBIDA
+        descricao: '',
+        preco: 22.00,
+        img: 'https://images.pexels.com/photos/1513558/pexels-photo-1513558.jpeg'
       }
     ];
 
