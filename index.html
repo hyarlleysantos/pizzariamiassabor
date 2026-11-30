@@ -273,6 +273,32 @@
       color: #9ca3af;
     }
 
+    /* Abas de categoria */
+    .tabs {
+      max-width: 1200px;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(to right, #f97316, #ef4444);
+      color: #0f172a;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
     /* Grid de cardápio com fotos */
     .menu-grid {
       max-width: 1200px;
@@ -341,6 +367,7 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 0.3rem;
+      gap: 0.4rem;
     }
 
     .menu-price {
@@ -356,11 +383,42 @@
       font-size: 0.8rem;
       border: 1px solid rgba(148, 163, 184, 0.7);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-add:hover {
       border-color: #f97316;
       color: #f97316;
+    }
+
+    .extra-input {
+      margin-top: 0.3rem;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .extra-input input {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    /* Tamanhos pizza */
+    .size-item {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .size-item strong {
+      display: block;
+      color: #f97316;
+      margin-bottom: 0.2rem;
     }
 
     /* Formulário e carrinho */
@@ -682,13 +740,13 @@
           <span>Pizza de verdade é aqui!</span>
         </h1>
         <p class="hero-subtitle">
-          Monte seu pedido adicionando pizzas, lanches, porções e bebidas ao carrinho.
-          No final, envie tudo direto para o WhatsApp para confirmar.
+          Use as abas para ver pizzas, lanches, porções e bebidas. Adicione tudo ao carrinho
+          e finalize seu pedido pelo WhatsApp.
         </p>
 
         <div class="hero-itens">
           <span>🍕 Pizzas em 4 tamanhos</span>
-          <span>🍔 Lanches completos</span>
+          <span>🍔 Lanches variados</span>
           <span>🍟 Porções para compartilhar</span>
           <span>🥤 Refrigerantes até 2L</span>
         </div>
@@ -731,11 +789,18 @@
     </div>
   </section>
 
-  <!-- Cardápio (vai ser preenchido via JS) -->
+  <!-- Cardápio -->
   <section class="section" id="cardapio">
     <div class="section-title">
-      <h2>Cardápio completo</h2>
-      <p>Clique em “Adicionar” para montar seu pedido. Depois finalize pelo WhatsApp.</p>
+      <h2>Cardápio</h2>
+      <p>Escolha uma categoria abaixo para ver os itens e clique em “Adicionar”.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-cat="Pizza" onclick="setCategoriaAtiva('Pizza', this)">Pizzas</button>
+      <button class="tab-btn" data-cat="Lanche" onclick="setCategoriaAtiva('Lanche', this)">Lanches</button>
+      <button class="tab-btn" data-cat="Porção" onclick="setCategoriaAtiva('Porção', this)">Porções</button>
+      <button class="tab-btn" data-cat="Bebida" onclick="setCategoriaAtiva('Bebida', this)">Bebidas</button>
     </div>
 
     <div class="menu-grid" id="menuGrid">
@@ -882,6 +947,7 @@
           <div class="order-info-box">
             <h4>Como funciona o pedido online?</h4>
             <ul>
+              <li>Use as abas para escolher pizzas, lanches, porções e bebidas.</li>
               <li>Adicione os itens desejados ao carrinho.</li>
               <li>Preencha seus dados de entrega e pagamento.</li>
               <li>Envie o resumo do pedido pelo WhatsApp.</li>
@@ -928,114 +994,66 @@
 
     document.getElementById('anoAtual').textContent = new Date().getFullYear();
 
-    /* =========================
-       CARDÁPIO DINÂMICO
-    ========================== */
+    /* ========= CARDÁPIO ========= */
 
     const produtos = [
       // PIZZAS
-      {
-        id: 'pizza-mista',
-        nome: 'Pizza Mista',
-        categoria: 'Pizza',
+      { id: 'pizza-mista', nome: 'Pizza Mista', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, tomate e orégano.',
-        preco: 36.00, // preço base pequena
-        img: 'img/pizza-mista.jpg'
+        preco: 36.00, img: 'img/pizza-mista.jpg'
       },
-      {
-        id: 'pizza-mussarela',
-        nome: 'Pizza Mussarela',
-        categoria: 'Pizza',
+      { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
         destaque: 'Clássica',
         descricao: 'Mussarela, tomate e orégano.',
-        preco: 36.00,
-        img: 'img/pizza-mussarela.jpg'
+        preco: 36.00, img: 'img/pizza-mussarela.jpg'
       },
-      {
-        id: 'pizza-frango-catupiry',
-        nome: 'Pizza Frango com Catupiry',
-        categoria: 'Pizza',
+      { id: 'pizza-frango-catupiry', nome: 'Pizza Frango com Catupiry', categoria: 'Pizza',
         descricao: 'Mussarela, frango, milho, catupiry e orégano.',
-        preco: 36.00,
-        img: 'img/pizza-frango-catupiry.jpg'
+        preco: 36.00, img: 'img/pizza-frango-catupiry.jpg'
       },
-      {
-        id: 'pizza-portuguesa',
-        nome: 'Pizza Portuguesa',
-        categoria: 'Pizza',
+      { id: 'pizza-portuguesa', nome: 'Pizza Portuguesa', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, calabresa, ovo, cebola, orégano e milho.',
-        preco: 36.00,
-        img: 'img/pizza-portuguesa.jpg'
+        preco: 36.00, img: 'img/pizza-portuguesa.jpg'
       },
-      {
-        id: 'pizza-romeu-julieta',
-        nome: 'Pizza Romeu e Julieta',
-        categoria: 'Pizza',
+      { id: 'pizza-romeu-julieta', nome: 'Pizza Romeu e Julieta', categoria: 'Pizza',
         destaque: 'Doce',
         descricao: 'Queijo e goiabada.',
-        preco: 36.00,
-        img: 'img/pizza-romeu-julieta.jpg'
+        preco: 36.00, img: 'img/pizza-romeu-julieta.jpg'
       },
-      {
-        id: 'pizza-italiana',
-        nome: 'Pizza Italiana',
-        categoria: 'Pizza',
+      { id: 'pizza-italiana', nome: 'Pizza Italiana', categoria: 'Pizza',
         descricao: 'Mussarela, presunto, bacon, calabresa e orégano.',
-        preco: 36.00,
-        img: 'img/pizza-italiana.jpg'
+        preco: 36.00, img: 'img/pizza-italiana.jpg'
       },
-      {
-        id: 'pizza-quatro-queijos',
-        nome: 'Pizza Quatro Queijos',
-        categoria: 'Pizza',
+      { id: 'pizza-quatro-queijos', nome: 'Pizza Quatro Queijos', categoria: 'Pizza',
         descricao: 'Mussarela, catupiry, cheddar e parmesão.',
-        preco: 36.00,
-        img: 'img/pizza-quatro-queijos.jpg'
+        preco: 36.00, img: 'img/pizza-quatro-queijos.jpg'
       },
-      {
-        id: 'pizza-carne-sol',
-        nome: 'Pizza Carne de Sol',
-        categoria: 'Pizza',
+      { id: 'pizza-carne-sol', nome: 'Pizza Carne de Sol', categoria: 'Pizza',
         descricao: 'Carne de sol, milho, cebola, catupiry, milho branco, orégano e mussarela.',
-        preco: 36.00,
-        img: 'img/pizza-carne-sol.jpg'
+        preco: 36.00, img: 'img/pizza-carne-sol.jpg'
       },
-      {
-        id: 'pizza-calabresa',
-        nome: 'Pizza Calabresa',
-        categoria: 'Pizza',
+      { id: 'pizza-calabresa', nome: 'Pizza Calabresa', categoria: 'Pizza',
         descricao: 'Mussarela, calabresa, cebola e orégano.',
-        preco: 36.00,
-        img: 'img/pizza-calabresa.jpg'
+        preco: 36.00, img: 'img/pizza-calabresa.jpg'
       },
-      {
-        id: 'pizza-moda-casa',
-        nome: 'Pizza Moda da Casa',
-        categoria: 'Pizza',
+      { id: 'pizza-moda-casa', nome: 'Pizza Moda da Casa', categoria: 'Pizza',
         destaque: 'Especial',
         descricao: 'Mussarela, presunto, calabresa, frango, milho, ovo, catupiry e orégano.',
-        preco: 36.00,
-        img: 'img/pizza-moda-casa.jpg'
+        preco: 36.00, img: 'img/pizza-moda-casa.jpg'
       },
-      {
-        id: 'pizza-bacon',
-        nome: 'Pizza Bacon',
-        categoria: 'Pizza',
+      { id: 'pizza-bacon', nome: 'Pizza Bacon', categoria: 'Pizza',
         descricao: 'Mussarela, bacon, milho, cebola e orégano.',
-        preco: 36.00,
-        img: 'img/pizza-bacon.jpg'
+        preco: 36.00, img: 'img/pizza-bacon.jpg'
       },
-      {
-        id: 'pizza-mexicana',
-        nome: 'Pizza Mexicana',
-        categoria: 'Pizza',
+      { id: 'pizza-mexicana', nome: 'Pizza Mexicana', categoria: 'Pizza',
         descricao: 'Molho de tomate, queijo, presunto, catupiry, milho e azeitona.',
-        preco: 36.00,
-        img: 'img/pizza-mexicana.jpg'
+        preco: 36.00, img: 'img/pizza-mexicana.jpg'
       },
 
       // LANCHES
-      { id: 'pastel', nome: 'Pastel', categoria: 'Lanche', descricao: '', preco: 8.00, img: 'img/pastel.jpg' },
+      { id: 'pastel', nome: 'Pastel', categoria: 'Lanche',
+        descricao: '', preco: 8.00, img: 'img/pastel.jpg'
+      },
       { id: 'x-tudo', nome: 'X-Tudo', categoria: 'Lanche',
         descricao: 'Carne, presunto, mussarela, milho e batata palha.',
         preco: 25.00, img: 'img/x-tudo.jpg'
@@ -1129,26 +1147,35 @@
       }
     ];
 
+    let categoriaAtiva = 'Pizza';
+
     function formatarPreco(valor) {
       return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function setCategoriaAtiva(cat, botao) {
+      categoriaAtiva = cat;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      botao.classList.add('active');
+      montarCardapio();
     }
 
     function montarCardapio() {
       const grid = document.getElementById('menuGrid');
       grid.innerHTML = '';
 
-      // Opcional: ordenar por categoria
-      const categoriasOrdem = ['Pizza', 'Lanche', 'Porção', 'Bebida'];
-      const produtosOrdenados = [...produtos].sort((a, b) => {
-        return categoriasOrdem.indexOf(a.categoria) - categoriasOrdem.indexOf(b.categoria);
-      });
+      const filtrados = produtos.filter(p => p.categoria === categoriaAtiva);
 
-      produtosOrdenados.forEach(produto => {
+      filtrados.forEach(produto => {
         const card = document.createElement('article');
         card.className = 'menu-card';
+
+        const extraId = `extra-${produto.id}`;
+
         card.innerHTML = `
           <div class="menu-card-img-wrapper">
-            <img src="${produto.img}" alt="${produto.nome}" onerror="this.src='https://via.placeholder.com/400x250?text=${encodeURIComponent(produto.nome)}';">
+            <img src="${produto.img}" alt="${produto.nome}"
+                 onerror="this.src='https://via.placeholder.com/400x250?text=${encodeURIComponent(produto.nome)}';">
           </div>
           <div class="menu-card-body">
             <div class="menu-card-header">
@@ -1158,9 +1185,20 @@
             <div class="menu-card-desc">
               ${produto.descricao || produto.categoria}
             </div>
+
+            ${produto.categoria === 'Pizza'
+              ? `<div class="extra-input">
+                   <label for="${extraId}">Outro sabor (opcional):</label>
+                   <input id="${extraId}" type="text"
+                          placeholder="Ex: meia com Calabresa, meia com Quatro Queijos">
+                 </div>`
+              : ''
+            }
+
             <div class="menu-card-footer">
               <span class="menu-price">${formatarPreco(produto.preco)}</span>
-              <button class="btn-add" onclick="adicionarAoCarrinho('${produto.id}')">
+              <button class="btn-add"
+                onclick="adicionarAoCarrinho('${produto.id}', '${produto.categoria === 'Pizza' ? extraId : ''}')">
                 Adicionar
               </button>
             </div>
@@ -1170,9 +1208,7 @@
       });
     }
 
-    /* =========================
-       CARRINHO
-    ========================== */
+    /* ========= CARRINHO ========= */
 
     let carrinho = [];
 
@@ -1225,18 +1261,32 @@
       countSpan.textContent = `${totalItens} item${totalItens > 1 ? 's' : ''}`;
     }
 
-    function adicionarAoCarrinho(idProduto) {
+    function adicionarAoCarrinho(idProduto, extraId) {
       const produto = produtos.find(p => p.id === idProduto);
       if (!produto) return;
 
-      const existente = carrinho.find(i => i.id === idProduto);
-      if (existente) {
-        existente.qtd += 1;
-      } else {
-        carrinho.push({ id: produto.id, nome: produto.nome, preco: produto.preco, qtd: 1 });
+      let nomeFinal = produto.nome;
+      if (extraId) {
+        const extraInput = document.getElementById(extraId);
+        const outroSabor = extraInput.value.trim();
+        if (outroSabor) {
+          nomeFinal += ` (meia com ${outroSabor})`;
+          extraInput.value = '';
+        }
       }
+
+      // Diferenciar itens com sabor extra no carrinho (ID único)
+      const idCarrinho = extraId ? `${idProduto}-${Date.now()}` : idProduto;
+
+      carrinho.push({
+        id: idCarrinho,
+        nome: nomeFinal,
+        preco: produto.preco,
+        qtd: 1
+      });
+
       atualizarCarrinho();
-      scrollToOrder();
+      // NÃO rola a página pro carrinho; usuário continua no cardápio
     }
 
     function alterarQuantidade(idProduto, delta) {
@@ -1254,9 +1304,7 @@
       atualizarCarrinho();
     }
 
-    /* =========================
-       ENVIO PARA WHATSAPP
-    ========================== */
+    /* ========= ENVIO WHATSAPP ========= */
 
     document.getElementById('orderForm').addEventListener('submit', function (event) {
       event.preventDefault();
@@ -1294,7 +1342,7 @@
       });
 
       mensagem += `\n*Total aproximado:* ${formatarPreco(total)}\n`;
-      if (tamanho) mensagem += `\n*Tamanho da pizza:* ${tamanho}\n`;
+      if (tamanho) mensagem += `\n*Tamanho da(s) pizza(s):* ${tamanho}\n`;
       if (observacoes) mensagem += `\n*Observações:* ${observacoes}\n`;
 
       mensagem += `\n*Entrega:*\n`;
@@ -1307,7 +1355,7 @@
       window.open(url, '_blank');
     });
 
-    // Inicializar cardápio ao carregar
+    // Início
     montarCardapio();
     atualizarCarrinho();
   </script>
