@@ -412,19 +412,19 @@
       font-size: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.2rem;
     }
 
-    .extra-input input {
-      font-size: 0.78rem;
-      padding: 0.3rem 0.45rem;
+    .extra-input select {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.6rem;
       border-radius: 999px;
       background: #1f0707;
-      border: 1px solid rgba(248, 250, 252, 0.25);
+      border: 1px solid rgba(248, 250, 252, 0.3);
       color: var(--text-main);
     }
 
-    /* Tamanhos pizza */
+    /* Tamanhos pizza (cardápio) */
     .size-item {
       background: #1f0707;
       border-radius: 0.75rem;
@@ -1134,6 +1134,7 @@
       return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
+    /* Lista de produtos (mesma de antes) */
     const produtos = [
       // PIZZAS
       { id: 'pizza-mussarela', nome: 'Pizza Mussarela', categoria: 'Pizza',
@@ -1332,17 +1333,36 @@
     let categoriaAtiva = 'Pizza';
     let carrinho = [];
 
+    /* Monta cardápio, agora com select de “outro sabor” nas pizzas */
     function montarCardapio() {
       const grid = document.getElementById('menuGrid');
       grid.innerHTML = '';
 
       const filtrados = produtos.filter(p => p.categoria === categoriaAtiva);
+      const pizzas = produtos.filter(p => p.categoria === 'Pizza');
 
       filtrados.forEach(produto => {
         const card = document.createElement('article');
         card.className = 'menu-card';
 
         const extraId = `extra-${produto.id}`;
+
+        let outroSaborHTML = '';
+        if (produto.categoria === 'Pizza') {
+          const opcoes = pizzas
+            .filter(p => p.id !== produto.id)
+            .map(p => `<option value="${p.nome}">${p.nome}</option>`)
+            .join('');
+          outroSaborHTML = `
+            <div class="extra-input">
+              <label for="${extraId}">Outro sabor (opcional):</label>
+              <select id="${extraId}">
+                <option value="">Selecione um segundo sabor</option>
+                ${opcoes}
+              </select>
+            </div>
+          `;
+        }
 
         card.innerHTML = `
           <div class="menu-card-img-wrapper">
@@ -1357,14 +1377,7 @@
               ${produto.descricao || produto.categoria}
             </div>
 
-            ${produto.categoria === 'Pizza'
-              ? `<div class="extra-input">
-                   <label for="${extraId}">Outro sabor (opcional):</label>
-                   <input id="${extraId}" type="text"
-                          placeholder="Ex: meia com Calabresa, meia com Quatro Queijos">
-                 </div>`
-              : ''
-            }
+            ${outroSaborHTML}
 
             <div class="menu-card-footer">
               <span class="menu-price">
@@ -1498,11 +1511,11 @@
 
       let nomeFinal = produto.nome;
       if (extraId) {
-        const extraInput = document.getElementById(extraId);
-        const outroSabor = extraInput.value.trim();
+        const extraSelect = document.getElementById(extraId);
+        const outroSabor = extraSelect.value.trim();
         if (outroSabor) {
           nomeFinal += ` (meia com ${outroSabor})`;
-          extraInput.value = '';
+          extraSelect.value = '';
         }
       }
 
