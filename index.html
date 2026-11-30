@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Pizzaria +sabor</title>
+  <title>Mais Sabor Pizzaria</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     /* Reset básico */
@@ -14,7 +14,7 @@
     }
 
     body {
-      background: #0f172a; /* azul bem escuro */
+      background: #0f172a;
       color: #f9fafb;
       line-height: 1.5;
     }
@@ -246,7 +246,7 @@
       color: #f97316;
     }
 
-    /* Seção cardápio */
+    /* Seção genérica */
     .section {
       padding: 2rem 1.5rem;
     }
@@ -268,6 +268,7 @@
       color: #9ca3af;
     }
 
+    /* Grid de pizzas */
     .menu-grid {
       max-width: 1080px;
       margin: 0 auto;
@@ -314,7 +315,7 @@
 
     .menu-card-footer {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       margin-top: 0.3rem;
     }
@@ -324,10 +325,91 @@
       color: #f97316;
     }
 
-    .menu-tag {
-      font-size: 0.7rem;
+    .price-note {
+      font-size: 0.75rem;
       color: #cbd5e1;
-      opacity: 0.85;
+    }
+
+    /* Tabela de tamanhos */
+    .sizes-box {
+      max-width: 1080px;
+      margin: 1rem auto 0;
+      background: #020617;
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .size-item {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      text-align: center;
+    }
+
+    .size-item strong {
+      display: block;
+      color: #f97316;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Lanches / Porções / Bebidas */
+    .menu-section-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .menu-block {
+      background: #020617;
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .menu-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .menu-block small {
+      color: #9ca3af;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .menu-item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .menu-item-name {
+      font-weight: 500;
+    }
+
+    .menu-item-desc {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 0.15rem;
     }
 
     /* Formulário de pedido */
@@ -486,7 +568,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.8rem;
-      align-items: ame;
+      align-items: center;
     }
 
     .footer-brand {
@@ -528,8 +610,8 @@
       <div class="logo">
         <span>+</span>
         <div>
-          <div class="logo-text-main">Pizzaria +sabor</div>
-          <div class="logo-text-sub">Sabor que conecta.</div>
+          <div class="logo-text-main">Mais Sabor Pizzaria</div>
+          <div class="logo-text-sub">Pizza de verdade é aqui!</div>
         </div>
       </div>
       <div class="header-actions">
@@ -549,18 +631,19 @@
     <div class="hero-content">
       <div>
         <h1 class="hero-title">
-          A pizza que conecta <span>+sabor</span> e +conveniência.
+          🍕 Mais Sabor Pizzaria<br>
+          <span>Pizza de verdade é aqui!</span>
         </h1>
         <p class="hero-subtitle">
-          Peça em poucos cliques e receba em casa. Monte seu pedido, confirme os dados
-          e finalize direto pelo WhatsApp.
+          Peça sua pizza, lanche, porção ou bebida em poucos cliques e finalize direto pelo WhatsApp.
+          Rápido, prático e do jeito que você gosta.
         </p>
 
         <div class="hero-itens">
-          <span>🍕 Massa de longa fermentação</span>
-          <span>🔥 Forno superquente</span>
-          <span>🕒 Entrega rápida</span>
-          <span>⭐ Clientes 4.9/5</span>
+          <span>🍕 Pizzas de vários sabores</span>
+          <span>🍔 Lanches completos</span>
+          <span>🍟 Porções para compartilhar</span>
+          <span>🥤 Bebidas geladas</span>
         </div>
 
         <div class="hero-actions">
@@ -574,26 +657,26 @@
 
         <div class="hero-rating">
           <span class="stars">★★★★★</span>
-          <span>+300 avaliações no bairro</span>
+          <span>Atendimento pelo WhatsApp: (89) 98801-0962</span>
         </div>
       </div>
 
       <div class="hero-card">
         <div class="hero-card-inner">
           <div class="hero-badge">
-            Hoje: combo 2 pizzas + refri
+            Promo: confira pelo WhatsApp
           </div>
           <div class="pizza-image">
             🍕
           </div>
           <div class="hero-card-footer">
             <div>
-              Combo família a partir de <strong>R$ 69,90</strong><br>
+              Pizzas a partir de <strong>R$ 36,00</strong><br>
               <span style="font-size: 0.75rem; color:#9ca3af;">Peça direto pelo WhatsApp</span>
             </div>
             <div style="text-align:right;">
               <span style="font-size:0.7rem; color:#9ca3af;">Aberto hoje</span><br>
-              <strong>18h às 23h</strong>
+              <strong>Consulte horários</strong>
             </div>
           </div>
         </div>
@@ -601,65 +684,48 @@
     </div>
   </section>
 
-  <!-- Cardápio -->
+  <!-- Cardápio de Pizzas -->
   <section class="section" id="cardapio">
     <div class="section-title">
-      <h2>Cardápio +sabor</h2>
-      <p>Escolha seus sabores preferidos. Você pode combinar até 2 sabores na mesma pizza.</p>
+      <h2>Sabores de Pizza</h2>
+      <p>Escolha seus sabores favoritos. Você pode combinar sabores na mesma pizza.</p>
     </div>
 
     <div class="menu-grid">
       <article class="menu-card">
         <div class="menu-card-header">
-          <div class="menu-card-title">Mussarela</div>
-          <div class="menu-card-badge">Mais pedida</div>
+          <div class="menu-card-title">Mista</div>
         </div>
         <div class="menu-card-desc">
-          Mussarela, rodelas de tomate, orégano e azeitonas.
+          Mussarela, presunto, tomate e orégano.
         </div>
         <div class="menu-card-footer">
-          <div class="menu-price">R$ 34,90</div>
-          <div class="menu-tag">Tradicional</div>
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
         </div>
       </article>
 
       <article class="menu-card">
         <div class="menu-card-header">
-          <div class="menu-card-title">Calabresa</div>
+          <div class="menu-card-title">Mussarela</div>
+          <div class="menu-card-badge">Clássica</div>
         </div>
         <div class="menu-card-desc">
-          Calabresa fatiada, cebola, orégano e azeitonas.
+          Mussarela, tomate e orégano.
         </div>
         <div class="menu-card-footer">
-          <div class="menu-price">R$ 36,90</div>
-          <div class="menu-tag">Tradicional</div>
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
         </div>
       </article>
 
       <article class="menu-card">
         <div class="menu-card-header">
           <div class="menu-card-title">Frango com Catupiry</div>
-          <div class="menu-card-badge">Especial</div>
         </div>
         <div class="menu-card-desc">
-          Frango desfiado temperado, catupiry original, milho e orégano.
+          Mussarela, frango, milho, catupiry e orégano.
         </div>
         <div class="menu-card-footer">
-          <div class="menu-price">R$ 42,90</div>
-          <div class="menu-tag">Preferida da casa</div>
-        </div>
-      </article>
-
-      <article class="menu-card">
-        <div class="menu-card-header">
-          <div class="menu-card-title">Marguerita</div>
-        </div>
-        <div class="menu-card-desc">
-          Mussarela, tomate em rodelas, manjericão fresco e parmesão ralado.
-        </div>
-        <div class="menu-card-footer">
-          <div class="menu-price">R$ 39,90</div>
-          <div class="menu-tag">Clássica</div>
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
         </div>
       </article>
 
@@ -668,27 +734,340 @@
           <div class="menu-card-title">Portuguesa</div>
         </div>
         <div class="menu-card-desc">
-          Presunto, ovo, cebola, ervilha, mussarela e azeitonas.
+          Mussarela, presunto, calabresa, ovo, cebola, orégano e milho.
         </div>
         <div class="menu-card-footer">
-          <div class="menu-price">R$ 43,90</div>
-          <div class="menu-tag">Bem recheada</div>
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
         </div>
       </article>
 
       <article class="menu-card">
         <div class="menu-card-header">
-          <div class="menu-card-title">Chocolate com Morango</div>
+          <div class="menu-card-title">Romeu e Julieta</div>
           <div class="menu-card-badge">Doce</div>
         </div>
         <div class="menu-card-desc">
-          Chocolate ao leite, morangos frescos e chocolate granulado.
+          Queijo e goiabada.
         </div>
         <div class="menu-card-footer">
-          <div class="menu-price">R$ 44,90</div>
-          <div class="menu-tag">Sobremesa</div>
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
         </div>
       </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Italiana</div>
+        </div>
+        <div class="menu-card-desc">
+          Mussarela, presunto, bacon, calabresa e orégano.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Quatro Queijos</div>
+        </div>
+        <div class="menu-card-desc">
+          Mussarela, catupiry, cheddar e parmesão.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Carne de Sol</div>
+        </div>
+        <div class="menu-card-desc">
+          Carne de sol, milho, cebola, catupiry, milho branco, orégano e mussarela.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Calabresa</div>
+        </div>
+        <div class="menu-card-desc">
+          Mussarela, calabresa, cebola e orégano.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Moda da Casa</div>
+          <div class="menu-card-badge">Especial</div>
+        </div>
+        <div class="menu-card-desc">
+          Mussarela, presunto, calabresa, frango, milho, ovo, catupiry e orégano.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Bacon</div>
+        </div>
+        <div class="menu-card-desc">
+          Mussarela, bacon, milho, cebola e orégano.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-title">Mexicana</div>
+        </div>
+        <div class="menu-card-desc">
+          Molho de tomate, queijo, presunto, catupiry, milho e azeitona.
+        </div>
+        <div class="menu-card-footer">
+          <span class="menu-price">Pequena a partir de R$ 36,00</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="sizes-box">
+      <strong>Tamanhos e valores das pizzas</strong>
+      <div class="sizes-grid">
+        <div class="size-item">
+          <strong>Pequena</strong>
+          <span>R$ 36,00</span>
+        </div>
+        <div class="size-item">
+          <strong>Média</strong>
+          <span>R$ 46,00</span>
+        </div>
+        <div class="size-item">
+          <strong>Grande</strong>
+          <span>R$ 57,00</span>
+        </div>
+        <div class="size-item">
+          <strong>GG</strong>
+          <span>R$ 73,00</span>
+        </div>
+      </div>
+      <p class="price-note" style="margin-top:0.6rem;">
+        Os valores variam conforme o tamanho da pizza. Consulte promoções e combos pelo WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Lanches, Porções e Bebidas -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Lanches, Porções e Bebidas</h2>
+      <p>Mais opções para acompanhar suas pizzas e sua noite.</p>
+    </div>
+
+    <div class="menu-section-grid">
+      <!-- Lanches -->
+      <div class="menu-block">
+        <h3>🍔 Lanches</h3>
+        <small>Servidos no capricho, preparados na hora.</small>
+        <ul class="menu-list">
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Pastel</span>
+              <span class="menu-price">R$ 8,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Tudo</span>
+              <span class="menu-price">R$ 25,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, milho e batata palha.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Burguer</span>
+              <span class="menu-price">R$ 14,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela e milho.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Salada</span>
+              <span class="menu-price">R$ 15,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, milho e salada.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Batata Palha</span>
+              <span class="menu-price">R$ 18,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, milho e batata palha.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Bacon</span>
+              <span class="menu-price">R$ 20,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, bacon, milho e calabresa.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Americano</span>
+              <span class="menu-price">R$ 20,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Ovo, presunto, mussarela, milho e batata palha.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Baguncinha</span>
+              <span class="menu-price">R$ 25,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, cheddar, catupiry, calabresa, bacon e batata palha.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Egg</span>
+              <span class="menu-price">R$ 20,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, milho e ovo.
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">X-Calabresa</span>
+              <span class="menu-price">R$ 20,00</span>
+            </div>
+            <div class="menu-item-desc">
+              Carne, presunto, mussarela, milho e calabresa.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Porções -->
+      <div class="menu-block">
+        <h3>🍟 Porções</h3>
+        <small>Perfeitas para compartilhar.</small>
+        <ul class="menu-list">
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Fritas</span>
+              <span class="menu-price">R$ 20,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Calabresa</span>
+              <span class="menu-price">R$ 30,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Frango</span>
+              <span class="menu-price">R$ 30,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Carne de Sol + Fritas</span>
+              <span class="menu-price">R$ 60,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Isca de Peixe + Mais Fritas</span>
+              <span class="menu-price">R$ 65,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Calabresa + Fritas</span>
+              <span class="menu-price">R$ 40,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Frango + Fritas</span>
+              <span class="menu-price">R$ 55,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Isca de Peixe</span>
+              <span class="menu-price">R$ 40,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Batata Maluca</span>
+              <span class="menu-price">R$ 30,00</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bebidas -->
+      <div class="menu-block">
+        <h3>🥤 Bebidas & Drinks</h3>
+        <small>Para acompanhar sua pizza e seus lanches.</small>
+        <ul class="menu-list">
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Suco</span>
+              <span class="menu-price">R$ 7,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Suco na Jarra</span>
+              <span class="menu-price">R$ 15,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Refrigerante de Lata</span>
+              <span class="menu-price">R$ 5,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Caipirinha de Vodka</span>
+              <span class="menu-price">R$ 22,00</span>
+            </div>
+          </li>
+          <li>
+            <div class="menu-item-line">
+              <span class="menu-item-name">Arrumadinho</span>
+              <span class="menu-price">R$ 22,00</span>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -706,16 +1085,20 @@
               <label for="tamanho">Tamanho da pizza *</label>
               <select id="tamanho" required>
                 <option value="">Selecione</option>
-                <option value="Brotinho">Brotinho</option>
+                <option value="Pequena">Pequena</option>
                 <option value="Média">Média</option>
                 <option value="Grande">Grande</option>
-                <option value="Família">Família</option>
+                <option value="GG">GG</option>
               </select>
+              <small class="price-note">
+                Pequena R$ 36,00 • Média R$ 46,00 • Grande R$ 57,00 • GG R$ 73,00
+              </small>
             </div>
 
             <div class="form-group">
-              <label for="sabores">Sabores *</label>
-              <input id="sabores" type="text" required placeholder="Ex: Mussarela + Calabresa" />
+              <label for="sabores">Sabores de pizza *</label>
+              <input id="sabores" type="text" required
+                     placeholder="Ex: Calabresa + Mussarela, ou informe se é lanche/porção/bebida" />
             </div>
           </div>
 
@@ -731,14 +1114,16 @@
             </div>
 
             <div class="form-group">
-              <label for="bebida">Bebidas</label>
-              <input id="bebida" type="text" placeholder="Ex: 1 Coca 2L, 1 Guaraná 1L" />
+              <label for="bebida">Lanches / Porções / Bebidas</label>
+              <input id="bebida" type="text"
+                     placeholder="Ex: X-Tudo, Fritas, Suco na jarra, etc." />
             </div>
           </div>
 
           <div class="form-group">
             <label for="observacoes">Observações</label>
-            <textarea id="observacoes" placeholder="Ex: pouco sal, sem cebola, ponto da carne, etc."></textarea>
+            <textarea id="observacoes"
+              placeholder="Ex: pouco sal, sem cebola, ponto da carne, ponto da massa, etc."></textarea>
           </div>
 
           <hr style="border-color: rgba(148, 163, 184, 0.3); margin: 0.9rem 0;">
@@ -764,7 +1149,8 @@
           <div class="form-row">
             <div class="form-group">
               <label for="endereco">Endereço de entrega *</label>
-              <input id="endereco" type="text" required placeholder="Rua, número, bairro, complemento" />
+              <input id="endereco" type="text" required
+                     placeholder="Rua, número, bairro, ponto de referência" />
             </div>
           </div>
 
@@ -814,7 +1200,7 @@
         <div class="order-info-box">
           <h4>Horários & Taxas</h4>
           <ul>
-            <li>Segunda a Domingo: 18h às 23h.</li>
+            <li>Consulte nossos horários de funcionamento pelo WhatsApp.</li>
             <li>Taxa de entrega conforme o bairro (confirme pelo WhatsApp).</li>
             <li>Pagamento por PIX, cartão (maquininha) ou dinheiro.</li>
           </ul>
@@ -837,10 +1223,10 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="dot"></span>
-        <span>Pizzaria +sabor — sabor que conecta o bairro.</span>
+        <span>Mais Sabor Pizzaria — Pizza de verdade é aqui!</span>
       </div>
       <div>
-        © <span id="anoAtual"></span> Pizzaria +sabor. Todos os direitos reservados.
+        © <span id="anoAtual"></span> Mais Sabor Pizzaria. Todos os direitos reservados.
       </div>
     </div>
   </footer>
@@ -879,14 +1265,14 @@
         return;
       }
 
-      let mensagem = `🍕 *Novo pedido via site - Pizzaria +sabor*\n\n`;
+      let mensagem = `🍕 *Novo pedido via site - Mais Sabor Pizzaria*\n\n`;
       mensagem += `*Cliente:* ${nome}\n`;
       mensagem += `*WhatsApp:* ${telefone}\n\n`;
       mensagem += `*Pedido:*\n`;
-      mensagem += `- Tamanho: ${tamanho}\n`;
-      mensagem += `- Sabores: ${sabores}\n`;
+      mensagem += `- Tamanho da pizza: ${tamanho}\n`;
+      mensagem += `- Sabores / Itens: ${sabores}\n`;
       mensagem += `- Borda: ${borda}\n`;
-      if (bebida) mensagem += `- Bebidas: ${bebida}\n`;
+      if (bebida) mensagem += `- Lanches / Porções / Bebidas: ${bebida}\n`;
       if (observacoes) mensagem += `\n*Observações:* ${observacoes}\n`;
       mensagem += `\n*Entrega:*\n`;
       mensagem += `- Endereço: ${endereco}\n`;
